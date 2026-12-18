@@ -31,6 +31,9 @@ img{max-width:100%;display:block}
 .fullchat .composer{padding:10px max(12px,calc((100% - 880px)/2));padding-bottom:max(10px,env(safe-area-inset-bottom))}
 @media(max-width:899px){.chatwrap .cview.fullchat{height:100dvh}}
 #stafflink[hidden]{display:none!important}
+.hosted .bnav{bottom:76px}
+.hosted .fullchat .composer{padding-bottom:max(66px,env(safe-area-inset-bottom))}
+.hosted body{padding-bottom:70px}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b21b6"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">
@@ -277,7 +280,7 @@ const S={route:'home',owner:null,ptab:'dash',pproj:null,auth:'login',atab:'overv
 /* ============================ storage layer (Code Studio) ============================ */
 const Store={uid:null,dbm:null,
  async init(){const fin=()=>{S.adminLoaded=true;if(!S.owner){ADM.set(false);S.adminIn=false}else S.adminIn=ADM.get();drawer();updTop();if(['admin','studio','portal'].includes(S.route))render();if(S.owner&&!S.hosted&&!S.adminIn&&!S.prompted){S.prompted=true;setTimeout(adminPrompt,500)}};
- if(!window.claude||!claude.use){S.hosted=true;S.owner=true;try{const a=await this.list('admin');S.adminRec=a[0]||null}catch(e){}const sl=$('#stafflink');sl&&(sl.hidden=false);return fin()}
+ if(!window.claude||!claude.use){document.documentElement.classList.add('hosted');S.hosted=true;S.owner=true;try{const a=await this.list('admin');S.adminRec=a[0]||null}catch(e){}const sl=$('#stafflink');sl&&(sl.hidden=false);return fin()}
  try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);this.user=user;if(user){try{S.owner=!!(await user.isOwner())}catch(e){S.owner=false}}else S.owner=false;if(db&&user){try{this.uid=await user.id();this.dbm=db}catch(e){}}}catch(e){S.owner=false}
  if(S.owner){try{const a=await this.list('admin');S.adminRec=a[0]||null}catch(e){}}
  fin()},
